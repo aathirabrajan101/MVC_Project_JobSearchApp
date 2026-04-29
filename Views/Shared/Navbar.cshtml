@@ -1,0 +1,24 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>@Page.Title</title>
+    @RenderSection("head", required: false)
+    <link rel="stylesheet" href="@Url.Content("~/Content/StyleSheet4.css")" />
+</head>
+<body class="auth-body">
+    <div class="navbar">
+        <div class="nav-left">
+            Career Bridge
+        </div>
+
+        <div class="nav-right">
+            <a href="/Home/HomePage">Home</a> @*controllername/action name*@
+            <a href="/Home/HomePage">Register</a>
+            <a href="/Logout/Logout">Logout</a>
+        </div>
+       
+
+    </div>
+    @RenderBody()
+</body>
+</html>

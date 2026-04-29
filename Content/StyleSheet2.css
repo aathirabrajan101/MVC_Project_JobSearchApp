@@ -1,0 +1,139 @@
+﻿/* Background */
+
+.auth-body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg,#0f2027,#2c5364,#4facfe);
+}
+
+
+/* Card */
+
+.auth-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.wide-card {
+    width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+label.heading  {
+    font-size:larger;
+    color: #ffd369;
+    margin-bottom: 40px;
+}
+
+/* Title */
+
+.auth-title {
+    font-size: xx-large;
+    text-align: center;
+    color: #ffd369;
+    margin-bottom: 20px;
+}
+
+
+/* Labels */
+
+/*.form-group label {
+    color:whitesmoke;
+    font-weight: 1000;
+}*/
+
+
+/* Inputs */
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    margin-top: 5px;
+}
+
+
+/* Textarea */
+
+textarea {
+    min-height: 60px;
+}
+
+
+/* Checkbox grid (4 per row) */
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    color: black;
+    resize:initial;
+    tab-size:4;
+}
+
+
+/* Radio */
+
+.radio-group {
+    color: white;
+}
+.radio-group {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    margin-top: 5px;
+}
+
+    .radio-group label {
+        color: white;
+        font-weight: normal;
+    }
+
+
+/* Button */
+
+.but {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 25px;
+    background: #ffd369;
+    font-size:large;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+    .but:hover {
+        background: #ffb703;
+        transform: scale(1.05);
+    }
+
+.checkbox-grid label {
+    color: #ffffff; /* white text for better visibility */
+    font-weight: normal;
+}
+
+
+/* checkbox spacing + alignment */
+
+.checkbox-grid input {
+    margin-right: 6px;
+}
+
+.login-link{
+    color:white;
+    font-size:larger;
+    text-align:end;
+}

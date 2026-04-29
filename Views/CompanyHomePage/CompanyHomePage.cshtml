@@ -1,0 +1,25 @@
+﻿
+@{
+    ViewBag.Title = "CompanyHomePage";
+    Layout = "~/Views/Shared/Navbar.cshtml";
+}
+
+
+@section head {
+    <link rel="stylesheet" href="~/Content/CompanyHome.css" />
+}
+
+<div class="container">
+    <h1 class="page-heading">Welcome Employer</h1>
+
+    <div class="card-container">
+
+        <!-- Card 1 -->
+        <div class="card">
+            <h3>Post a Job</h3>
+            <p>Create a new job listing for candidates.</p>
+            <a href="@Url.Action("JobPost_Pageload","CompanyHomePage")" class="btn btn-primary w-100">Post Job</a>
+        </div>
+
+    </div>
+</div>

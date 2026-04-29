@@ -1,0 +1,113 @@
+﻿@model MVC_Project_JobSearchApp.Models.Application
+@{
+    ViewBag.Title = "Application_Pageload";
+    Layout = "~/Views/Shared/Navbar.cshtml";
+}
+
+<div class="apply-container">
+
+    <h2 class="page-title">Apply for Job</h2>
+
+    <!-- JOB CARD -->
+    <div class="job-card">
+        <h3>@Model.jobdetails.JobTitle</h3>
+
+        <p><strong>Description:</strong> @Model.jobdetails.JobDesc</p>
+        <p><strong>Skills:</strong> @Model.jobdetails.ReqSkills</p>
+        <p><strong>Location:</strong> @Model.jobdetails.JobLocation</p>
+    </div>
+
+    <!-- APPLICATION FORM -->
+    @using (Html.BeginForm("ApplyJob", "Application", FormMethod.Post,
+        new { enctype = "multipart/form-data" }))
+    {
+@Html.HiddenFor(m => m.JobId)
+
+                <div class="upload-section">
+                    <label>Upload Resume</label>
+                    <input type="file" name="resume" required />
+                </div>
+
+                                <button type="submit" class="apply-btn">Apply Now</button>}
+
+    <!-- MESSAGE -->
+    @if (ViewBag.Message != null)
+    {
+<div class="message-box">
+    @ViewBag.Message
+</div>}
+
+</div>
+
+<style>
+
+    /* PAGE */
+    .apply-container {
+        width: 60%;
+        margin: 40px auto;
+        font-family: Arial;
+    }
+
+    /* TITLE */
+    .page-title {
+        text-align: center;
+        color: #1e3c72;
+        margin-bottom: 20px;
+    }
+
+    /* JOB CARD */
+    .job-card {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 12px;
+        border-left: 6px solid #2a5298;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        margin-bottom: 25px;
+    }
+
+        .job-card h3 {
+            color: #2a5298;
+        }
+
+    /* UPLOAD */
+    .upload-section {
+        margin-bottom: 20px;
+    }
+
+        .upload-section label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .upload-section input {
+            padding: 8px;
+        }
+
+    /* APPLY BUTTON */
+    .apply-btn {
+        padding: 12px 20px;
+        background: linear-gradient(to right, #ff7a18, #ffb347);
+        border: none;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+        .apply-btn:hover {
+            opacity: 0.9;
+        }
+
+    /* MESSAGE */
+    .message-box {
+        margin-top: 20px;
+        padding: 15px;
+        background-color: #e8f5e9;
+        color: #2e7d32;
+        border-radius: 8px;
+        font-weight: bold;
+        text-align: center;
+    }
+</style>
+

@@ -1,0 +1,23 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="@Url.Content("~/Content/StyleSheet3.css")" />
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-card">
+
+        <h2 class="auth-title">@ViewBag.PageTitle</h2>
+
+        <div class="auth-content">
+            @RenderBody()
+        </div>
+
+    </div>
+
+</body>
+</html>

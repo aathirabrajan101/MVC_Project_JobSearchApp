@@ -1,0 +1,113 @@
+﻿@model MVC_Project_JobSearchApp.Models.EmployeeInsert
+@{
+    ViewBag.Title = "EmployeeReg_Pageload";
+    Layout = "~/Views/Shared/RegLayout.cshtml";
+}
+
+@using (Html.BeginForm("EmployeeReg_Click", "EmployeeInsert", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <h1 class="auth-title">Job Seeker Registration</h1>
+
+    <div class="form-group">
+        <label class="heading">Employee Name</label><br />
+        @Html.TextBoxFor(m => m.EName)
+        @Html.ValidationMessageFor(m => m.EName)
+    </div>
+
+    <div class="form-group">
+        <label class="heading">Address</label><br />
+        @Html.TextAreaFor(m => m.EAddress)
+        @Html.ValidationMessageFor(m => m.EAddress)
+    </div>
+
+    <div class="form-group">
+        <label class="heading">Gender</label><br />
+
+        <div class="radio-group">
+            <label>
+                @Html.RadioButtonFor(m => m.EGender, "Male") Male
+            </label>
+
+            <label>
+                @Html.RadioButtonFor(m => m.EGender, "Female") Female
+            </label>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="heading">Photo</label><br />
+        @Html.TextBox("file", "", new { type = "file" })
+    </div>
+
+    <div class="form-group">
+        <label class="heading">Email Address</label><br />
+        @Html.TextBoxFor(m => m.EMail)
+        @Html.ValidationMessageFor(m => m.EMail)
+    </div>
+
+    <div class="form-group">
+        <label class="heading">Phone Number</label><br />
+        @Html.TextBoxFor(m => m.EPhone)
+        @Html.ValidationMessageFor(m => m.EPhone)
+    </div>
+
+    <div class="form-group">
+        <label class="heading">Qualification</label><br />
+        <div class="checkbox-grid">
+            @foreach (var item in Model.MyFavQual)
+            {
+                <label>
+                    <input type="checkbox" value="@item.Value" name="SelectedQual" />
+                    <span>@item.Text</span>
+                </label>
+            }
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="heading">Skills</label><br />
+        <div class="checkbox-grid">
+            @foreach (var item in Model.MyFavQualSkills)
+            {
+                <label>
+                    <input type="checkbox" value="@item.Value" name="SelectedQualSkills" />
+                    @item.Text
+                </label>
+            }
+        </div>
+    </div>
+
+
+    <div class="form-group">
+        <label class="heading">Experience(in years)</label><br />
+        @Html.TextBoxFor(m => m.EExp)
+        @Html.ValidationMessageFor(m => m.EExp)
+    </div>
+
+    <div class="form-group">
+        <label class="heading">Username</label><br />
+        @Html.TextBoxFor(m => m.EUsername)
+        @Html.ValidationMessageFor(m => m.EUsername)
+    </div>
+
+    <div class="form-group">
+        <label class="heading">Password</label><br />
+        @Html.PasswordFor(m => m.Pass)
+        @Html.ValidationMessageFor(m => m.Pass)
+    </div>
+
+    <div class="form-group">
+        <label class="heading">Confirm Password</label><br />
+        @Html.PasswordFor(m => m.CPass)
+        @Html.ValidationMessageFor(m => m.CPass)
+    </div>
+
+    <input type="submit" value="Register" class="but" /><br/>
+    <span style="color:white;">        
+    @Html.DisplayFor(m => m.Msg)
+    </span>
+
+    <div class="login-link">
+        @Html.ActionLink("Login Here", "Login_Pageload", "Login", null, new { style= "color:white;" })
+    </div>
+}

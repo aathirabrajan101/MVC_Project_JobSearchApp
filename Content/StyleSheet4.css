@@ -1,0 +1,64 @@
+﻿/* ===== Navbar ===== */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0; /* ✅ important */
+    width: 100%;
+    height: 70px; /* slightly bigger */
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px; /* proper spacing */
+
+    box-sizing: border-box; /* ✅ prevents overflow */
+
+    background: linear-gradient(90deg,#2c5364,#4facfe);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+
+/* Left Title */
+
+.nav-left {
+    font-size: 30px;
+    font-weight: bold;
+    color: #FFD369;
+}
+
+
+/* Right Side Container */
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 30px; /* space between links */
+}
+
+
+    /* Links */
+
+    .nav-right a {
+        font-size: 20px; /* ✅ bigger text */
+        text-decoration: none;
+        color: #ffffff;
+        font-weight: 600;
+        white-space: nowrap; /* ✅ prevents breaking */
+
+        transition: 0.3s;
+    }
+
+
+        /* Hover */
+
+        .nav-right a:hover {
+            color: #FFD369;
+        }
+
+body {
+    background-color:#e8ecf3;
+    margin: 0;
+}

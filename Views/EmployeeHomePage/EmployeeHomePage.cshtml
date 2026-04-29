@@ -1,0 +1,149 @@
+﻿@model MVC_Project_JobSearchApp.Models.JobSearch
+@{
+    ViewBag.Title = "EmployeeHomePage";
+    Layout = "~/Views/Shared/Navbar.cshtml";
+}
+
+<div class="hero">
+    <br />
+    <h1>Welcome to Career Bridge</h1>
+    <p>Find Your Dream Job Easily</p>
+</div>
+
+<!-- SEARCH BOX -->
+<div class="search-section">
+
+    @using (Html.BeginForm("Search_Click", "EmployeeHomePage", FormMethod.Post))
+    {
+        @Html.TextBoxFor(m => m.insertse.JobTitle, new { placeholder = "Job Title" })
+
+        @Html.TextBoxFor(m => m.insertse.ReqSkills, new { placeholder = "Skills" })
+
+        @Html.TextBoxFor(m => m.insertse.JobLocation, new { placeholder = "Location" })
+
+        @Html.TextBoxFor(m => m.insertse.ReqExp, new { placeholder = "Experience" })
+
+        <button type="submit">Search</button>}
+
+</div>
+
+<!-- JOB CARDS -->
+<div class="job-container">
+
+    @if (Model.selectjob != null && Model.selectjob.Count > 0)
+    {
+        foreach (var item in Model.selectjob)
+        {
+            <div class="job-card">
+                <h2>@item.JobTitle</h2>
+
+                <p><strong>Company ID:</strong> @item.CId</p>
+                <p><strong>Description:</strong> @item.JobDesc</p>
+                <p><strong>Experience:</strong> @item.ReqExp years</p>
+                <p><strong>Skills:</strong> @item.ReqSkills</p>
+                <p><strong>Location:</strong> @item.JobLocation</p>
+                <p><strong>Salary:</strong> ₹@item.Salary</p>
+                <p><strong>Date:</strong> @item.EndDate.ToShortDateString()</p><br />
+
+                <a href="@Url.Action("Application_Pageload","Application", new { jobId = item.JobId })"
+                   class="apply-btn">
+                    Apply Now
+                </a>
+            </div>}
+    }
+    else
+    {
+<div class="no-data">
+    <h3>No matching jobs found 😔</h3>
+    <p>Try searching with different keywords.</p>
+</div>}
+
+</div>
+
+
+
+<style>
+
+    /* HERO */
+    .hero {
+        text-align: center;
+        padding: 40px;
+        background: linear-gradient(to right, #1e3c72, #2a5298);
+        color: white;
+    }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+    /* SEARCH */
+    .search-section {
+        text-align: center;
+        margin: 30px;
+    }
+
+        .search-section input {
+            padding: 10px;
+            margin: 5px;
+            width: 180px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .search-section button {
+            padding: 10px 20px;
+            background-color: #ff7a18;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+    /* JOB CARDS */
+    .job-container {
+        width: 80%;
+        margin: auto;
+    }
+
+    .job-card {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+        border-left: 6px solid #2a5298;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+        .job-card h2 {
+            color: #1e3c72;
+        }
+
+        .job-card p {
+            margin: 5px 0;
+            color: #444;
+        }
+
+    /* APPLY BUTTON */
+    .apply-btn {
+        margin-top: 10px;
+        padding: 10px 15px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+        .apply-btn:hover {
+            background-color: #218838;
+        }
+    .no-data {
+        text-align: center;
+        padding: 40px;
+        background: #fff3f3;
+        border-radius: 10px;
+        color: #c0392b;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+</style>

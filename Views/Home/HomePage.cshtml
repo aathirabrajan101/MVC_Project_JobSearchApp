@@ -1,0 +1,29 @@
+﻿
+@{
+    ViewBag.Title = "HomePage";
+    Layout = "~/Views/Shared/HomeLayout.cshtml";
+}
+
+<h1 class="title" style="color: #ffd369">CAREER BRIDGE</h1>
+
+<p class="description">
+    Connecting talented professionals with the right opportunities.
+    Build your IT career and help companies discover skilled employees.
+</p>
+
+<div class="button-group">
+
+    <a href="@Url.Action("CompanyReg_Pageload","CompanyInsert")" class="btn">
+        Register as an Employer
+    </a>
+
+    <a href="@Url.Action("EmployeeReg_Pageload","EmployeeInsert")" class="btn">
+        Register as a JobSeeker
+    </a>
+
+    <a href="@Url.Action("Login_Pageload","Login")" class="btn">
+        Login
+    </a>
+
+</div>
+

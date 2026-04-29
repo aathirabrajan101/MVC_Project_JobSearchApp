@@ -1,0 +1,42 @@
+﻿@model MVC_Project_JobSearchApp.Models.UserLogin
+@{
+    ViewBag.Title = "Login_Pageload";
+    Layout = "~/Views/Shared/LoginLayout.cshtml";
+}
+
+
+
+<div class="login-page">
+    <div class="login-card">
+        <h2>Welcome Back</h2>
+        <p class="login-subtitle">Login to continue to Career Bridge</p>
+
+        @using (Html.BeginForm("Login_Click", "Login", FormMethod.Post))
+        {
+            <div class="form-group">
+                <label>Username</label>
+                @Html.TextBoxFor(m => m.Uname, new { @class = "form-control", placeholder = "Enter your username" })
+                @Html.ValidationMessageFor(m => m.Uname, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                @Html.PasswordFor(m => m.password, new { @class = "form-control", placeholder = "Enter your password" })
+                @Html.ValidationMessageFor(m => m.password, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Login" class="login-btn" />
+            </div>
+
+            <div class="message-box">
+                @Html.DisplayFor(m => m.msg)
+            </div>
+
+            <div class="login-link">
+                @Html.ActionLink("New User?? Register Here", "HomePage", "Home", null, new { style = "color:white;" })
+            </div>
+        }
+    </div>
+</div>
+
